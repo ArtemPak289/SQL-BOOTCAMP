@@ -5,3 +5,5 @@ EXPLAIN ANALYZE
 SELECT *
 FROM person
 WHERE UPPER(name) = 'ANNA';
+
+RESET enable_seqscan;

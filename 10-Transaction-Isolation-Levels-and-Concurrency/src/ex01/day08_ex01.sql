@@ -1,11 +1,21 @@
--- SESSSION #1                                                                      SESSSION #2 --
-BEGIN;              
-                                                                                    BEGIN;
+-- Interleave sessions A and B in order. See the module README.
+-- A
+BEGIN;
+-- B
+BEGIN;
+-- A
 SELECT name,rating FROM pizzeria;
-                                                                                    SELECT name,rating FROM pizzeria;
+-- B
+SELECT name,rating FROM pizzeria;
+-- A
 UPDATE pizzeria SET rating = 4.0 WHERE name = 'Pizza Hut';
-                                                                                    UPDATE pizzeria SET rating = 3.6 WHERE name = 'Pizza Hut';
+-- B
+UPDATE pizzeria SET rating = 3.6 WHERE name = 'Pizza Hut';
+-- A
 COMMIT;
-                                                                                    COMMIT;
+-- B
+COMMIT;
+-- A
 SELECT name,rating FROM pizzeria ;
-                                                                                    SELECT name,rating FROM pizzeria;  
+-- B
+SELECT name,rating FROM pizzeria;

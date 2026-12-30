@@ -1,6 +1,27 @@
 # PostgreSQL Advanced Database Engineering & Analytics
 
-A comprehensive collection of production-ready PostgreSQL designs, analytical queries, query optimizations, and database administration solutions. This repository showcases advanced PostgreSQL capabilities from relational design to complex analytical queries, transaction isolation, and warehousing.
+Twelve PostgreSQL modules with 100 exercises, from a first join to a
+two-session deadlock and historical currency conversion.
+
+## Run all exercises
+
+Use Python 3.10+ and a **disposable PostgreSQL database** with permission
+to create schemas. The examples include writes, transaction conflicts
+and an intentional deadlock. Do not run them against production data.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install 'psycopg[binary]>=3.1,<4'
+export DATABASE_URL=postgresql://localhost/bootcamp_test
+python verify.py
+```
+
+The runner loads each module’s own model. It rolls back single-session
+changes and drops the temporary schemas used by the concurrency tests.
+It checks execution plus selected results for tours, audit events,
+Fibonacci numbers, sequence values and transaction isolation. The server
+log will show the expected serialization failure and deadlock.
 
 ---
 
