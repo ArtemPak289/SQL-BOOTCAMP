@@ -7,3 +7,5 @@ explain analyze
 select person_id, pizzeria_id
 from person_discounts
 where person_id = 1 and pizzeria_id = 1;
+
+RESET enable_seqscan;

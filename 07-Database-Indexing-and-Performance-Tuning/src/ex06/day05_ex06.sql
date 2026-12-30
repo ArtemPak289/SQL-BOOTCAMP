@@ -8,3 +8,5 @@ SELECT
 FROM  menu m
 INNER JOIN pizzeria pz ON m.pizzeria_id = pz.id
 ORDER BY 1,2;
+
+RESET enable_seqscan;

@@ -1,36 +1,23 @@
-
--- STEP 1 
--- Session #1
+-- Interleave sessions A and B in order. See the module README.
+-- A
 BEGIN;
-
+-- A
 UPDATE pizzeria SET rating  = 5.0 WHERE name = 'Pizza Hut';
-
+-- A
 SELECT name,rating FROM pizzeria;
-
+-- B
+SELECT name, rating FROM pizzeria;
+-- A
 ROLLBACK;
-
--- STEP 2
--- Session #2
-
+-- B
 SELECT name,rating FROM pizzeria;
-
--- STEP 3
--- Session #1
-
+-- A
 BEGIN;
-
+-- A
 UPDATE pizzeria SET rating  = 5.0 WHERE name = 'Pizza Hut';
-
+-- A
 SELECT name,rating FROM pizzeria;
-
+-- A
 COMMIT;
-
--- STEP 4
-
+-- B
 SELECT name,rating FROM pizzeria;
-
-
-
-
-
-

@@ -5,3 +5,5 @@ EXPLAIN ANALYZE
 SELECT pizzeria_id, pizza_name
 FROM menu
 WHERE pizzeria_id = 1 AND pizza_name = 'cheese pizza';
+
+RESET enable_seqscan;

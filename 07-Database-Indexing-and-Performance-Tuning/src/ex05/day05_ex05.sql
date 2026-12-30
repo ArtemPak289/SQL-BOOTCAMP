@@ -5,3 +5,5 @@ EXPLAIN ANALYZE
 SELECT person_id, menu_id
 FROM person_order
 WHERE order_date = '2022-01-01';
+
+RESET enable_seqscan;

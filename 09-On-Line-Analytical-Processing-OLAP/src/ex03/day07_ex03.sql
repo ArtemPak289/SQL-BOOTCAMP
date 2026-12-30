@@ -1,20 +1,11 @@
-WITH orders AS (
-    SELECT pz.name,
-           COUNT(*) AS count
-    FROM person_order po
-    JOIN menu m ON m.id = po.menu_id
-    JOIN pizzeria pz ON pz.id = m.pizzeria_id
-    GROUP BY pz.name
-),
-visits AS (
-    SELECT pz.name,
-           COUNT(*) AS count
-    FROM person_visits pv
-    JOIN pizzeria pz ON pz.id = pv.pizzeria_id
-    GROUP BY pz.name
+WITH actions AS (
+    SELECT m.pizzeria_id, COUNT(*) AS n
+    FROM person_order po JOIN menu m ON m.id = po.menu_id
+    GROUP BY m.pizzeria_id
+    UNION ALL
+    SELECT pizzeria_id, COUNT(*) FROM person_visits GROUP BY pizzeria_id
 )
-SELECT COALESCE(o.name, v.name) AS name,
-       COALESCE(o.count, 0) + COALESCE(v.count, 0) AS total_count
-FROM orders o
-FULL JOIN visits v ON o.name = v.name
+SELECT p.name, SUM(a.n)::bigint AS total_count
+FROM actions a JOIN pizzeria p ON p.id = a.pizzeria_id
+GROUP BY p.id, p.name
 ORDER BY total_count DESC, name ASC;
